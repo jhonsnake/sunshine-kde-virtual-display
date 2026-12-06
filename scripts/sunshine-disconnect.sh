@@ -15,6 +15,7 @@ if [ -s "$PHYS_FILE" ]; then
     while read -r name; do
         [ -n "$name" ] && kscreen-doctor "output.$name.enable" >> "$LOG" 2>&1
     done < "$PHYS_FILE"
+    kscreen-doctor --dpms on
 else
     # No record (e.g. a crash before the list was written): re-enable every
     # known non-virtual output so we never leave the machine blind, whatever
